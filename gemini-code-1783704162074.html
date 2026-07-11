@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmosGuard: Defensa Planetaria - Soluciones Digitales y Analítica S.A.S.</title>
+    <style>
+        /* ==========================================================================
+           ARQUITECTURA DE CAPAS 1: CONFIGURACIÓN DE VARIABLES Y TEMAS CIBERNÉTICOS
+           ========================================================================== */
+        :root {
+            --space-black: #020206;
+            --space-blue-dark: #050b18;
+            --cyber-cyan: #00f2fe;
+            --cyber-blue: #4facfe;
+            --alert-red: #ff3333;
+            --warning-orange: #ff8c00;
+            --success-green: #00ff87;
+            
+            /* Configuraciones específicas de la interfaz Glassmorphism */
+            --glass-bg: rgba(5, 12, 28, 0.65);
+            --glass-border: rgba(0, 242, 254, 0.18);
+            --glass-border-focus: rgba(0, 242, 254, 0.5);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        /* Reset Global de Estilos y Tipografía Profesional */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--space-black);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           ARQUITECTURA DE CAPAS 2: MOTOR GRÁFICO DE FONDO (Nebulosas y Polvo Estelar)
+           ========================================================================== */
+        .galaxy-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(98, 0, 234, 0.25), transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(0, 91, 234, 0.3), transparent 50%),
+                radial-gradient(circle at 50% 50%, #040914, var(--space-black));
+            background-size: cover;
+        }
+
+        /* Renderizado masivo de estrellas mediante sombras anidadas (Rendimiento Óptimo) */
+        .starfield-dense, .starfield-intermittent {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+            background: transparent;
+        }
+
+        .starfield-dense::after {
+            content: ""; position: absolute; width: 1px; height: 1px; background: transparent;
+            box-shadow: 
+                5vw 12vh #fff, 18vw 45vh rgba(255,255,255,0.6), 32vw 15vh #fff, 48vw 78vh rgba(255,255,255,0.4),
+                65vw 23vh #fff, 82vw 56vh #fff, 93vw 12vh rgba(255,255,255,0.7), 22vw 89vh #fff,
+                55vw 41vh #fff, 74vw 88vh rgba(255,255,255,0.5), 9vh 95vw #fff, 40vw 92vh #fff;
+        }
+
+        .starfield-intermittent::after {
+            content: ""; position: absolute; width: 2px; height: 2px; background: transparent;
+            box-shadow: 12vw 35vh var(--cyber-cyan), 45vw 62vh #fff, 78vw 19vh var(--warning-orange), 88vw 71vh #fff, 27vw 81vh #fff;
+            animation: cosmicTwinkle 3.5s infinite ease-in-out alternate;
+        }
+
+        @keyframes cosmicTwinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* ==========================================================================
+           ARQUITECTURA DE CAPAS 3: COMPONENTES DE INTERFAZ HOLOGRÁFICA (Glassmorphism)
+           ========================================================================== */
+        .scifi-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* Estructura Base de los Paneles Translúcidos */
+        .hologram-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255,255,255,0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hologram-card:hover {
+            border-color: rgba(0, 242, 254, 0.35);
+            box-shadow: 0 15px 45px rgba(0, 242, 254, 0.08);
+        }
+
+        /* Barra de Navegación Estilizada (Top Bar) */
+        .scifi-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--cyber-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--cyber-cyan);
+            text-shadow: 0 0 8px rgba(0,242,254,0.5);
+        }
+
+        /* Encabezado Principal / Sección Hero */
+        .tactical-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tactical-hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 30%, var(--cyber-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .tactical-hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 400;
+            max-width: 700px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .corporate-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--warning-orange);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            background: rgba(255, 140, 0, 0.05);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Matriz del Cuadro de Mando (Dashboard Grid) */
+        .metric-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-module {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .metric-module::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--cyber-cyan); border-radius: 14px 0 0 14px;
+        }
+
+        .metric-module.alert-state::before { background: var(--alert-red); }
+        .metric-module.warning-state::before { background: var(--warning-orange); }
+
+        .metric-details h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-display {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+            font-family: monospace;
+        }
+
+        /* ==========================================================================
+           ARQUITECTURA DE CAPAS 4: ENTORNO TÁCTICO DE SIMULACIÓN (ÁREA DE JUEGO)
+           ========================================================================== */
+        .workspace-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .workspace-layout { grid-template-columns: 1fr; }
+        }
+
+        .radar-panel {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .panel-header h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Pantalla del Radar Aeroespacial con Marcos de Esquina Tácticos */
+        .radar-viewport {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            background: radial-gradient(circle at 50% 50%, #071224 0%, #02050b 100%);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+            cursor: crosshair;
+        }
+
+        /* Marcos angulares de interfaz militar Sci-Fi en el Radar */
+        .radar-viewport::before, .radar-viewport::after {
+            content: ""; position: absolute; width: 16px; height: 16px; pointer-events: none; z-index: 5;
+        }
+        .radar-viewport::before {
+            top: 10px; left: 10px; border-top: 2px solid var(--cyber-cyan); border-left: 2px solid var(--cyber-cyan);
+        }
+        .radar-viewport::after {
+            bottom: 10px; right: 10px; border-bottom: 2px solid var(--cyber-cyan); border-right: 2px solid var(--cyber-cyan);
+        }
+
+        /* Líneas Guía de Cuadrícula de Escudo */
+        .radar-gridlines {
+            position: absolute; width: 100%; height: 100%;
+            background: 
+                linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+        }
+
+        /* Haz de Barrido Rotativo */
+        .radar-sweep-beam {
+            position: absolute; width: 200%; height: 200%; top: -50%; left: -50%;
+            background: conic-gradient(from 0deg, rgba(0, 242, 254, 0.12) 0deg, transparent 70deg);
+            animation: radarRotation 5s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes radarRotation {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Retícula Fija Central de Apuntado Estilo HUD */
+        .hud-crosshair {
+            position: absolute; top: 50%; left: 50%;
+            width: 80px; height: 80px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 2;
+        }
+
+        /* Botón de Acción Principal Sólido */
+        .btn-cyber {
+            background: linear-gradient(135deg, var(--warning-orange), #e06c00);
+            color: #fff; border: none; padding: 0.75rem 1.75rem;
+            font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; border-radius: 6px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cyber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.5);
+            background: linear-gradient(135deg, #ffa233, var(--warning-orange));
+        }
+
+        /* Estructura Dinámica de los Objetos Amenazantes (Asteroides Inyectados) */
+        .asteroid-threat {
+            position: absolute;
+            width: 46px; height: 46px;
+            cursor: pointer;
+            z-index: 4;
+            animation: descentLinear linear forwards;
+        }
+
+        @keyframes descentLinear {
+            0% { transform: translateY(-60px) rotate(0deg); }
+            100% { transform: translateY(500px) rotate(360deg); }
+        }
+
+        /* Efecto Visual Estilo Expansión de Energía por Impacto Exitoso */
+        .plasma-burst {
+            position: absolute; width: 70px; height: 70px;
+            background: radial-gradient(circle, #fff 10%, var(--cyber-cyan) 40%, transparent 70%);
+            border-radius: 50%; pointer-events: none; z-index: 6;
+            transform: translate(-50%, -50%);
+            animation: burstExplosion 0.25s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes burstExplosion {
+            0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+        }
+
+        /* Línea de Frontera e Indicador de Telemetría Inferior del HUD */
+        .shield-perimeter {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 6px;
+            background: var(--cyber-cyan); box-shadow: 0 0 12px var(--cyber-cyan); z-index: 5;
+            transition: background-color 0.3s;
+        }
+
+        .hud-telemetry-bar {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            background: rgba(2, 5, 11, 0.85); border: 1px solid rgba(0, 242, 254, 0.3);
+            padding: 0.3rem 1.5rem; border-radius: 4px; display: flex; gap: 2rem;
+            font-family: monospace; font-size: 0.75rem; color: var(--cyber-cyan); z-index: 5;
+            letter-spacing: 1px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Pantalla de Bloqueo Técnico (Game Over / Inicialización) */
+        .radar-overlay-screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 7, 18, 0.9); z-index: 10;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; gap: 1rem; text-align: center; padding: 2rem;
+        }
+
+        .radar-overlay-screen.hidden { display: none; }
+
+        .status-terminal-text {
+            font-size: 1.5rem; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; text-shadow: 0 0 10px rgba(255,51,51,0.5);
+        }
+
+        /* ==========================================================================
+           ARQUITECTURA DE CAPAS 5: PANEL DE CONTROL TÉCNICO (FORMULARIO MÓDULO)
+           ========================================================================== */
+        .control-panel-section {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-panel-section h2 {
+            font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 1.5rem; border-left: 3px solid var(--cyber-cyan); padding-left: 0.75rem;
+        }
+
+        .scifi-form-group {
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .scifi-form-group label {
+            display: block; font-size: 0.75rem; text-transform: uppercase;
+            color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Inputs Técnicos Transparentes Autovalidables */
+        .scifi-input-field {
+            width: 100%; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border); border-radius: 6px;
+            padding: 0.8rem 1rem; color: #fff; font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scifi-input-field:focus {
+            outline: none; border-color: var(--glass-border-focus);
+            background: rgba(0, 242, 254, 0.04);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.15);
+        }
+
+        select.scifi-input-field option {
+            background: var(--space-blue-dark); color: #fff;
+        }
+
+        /* Clases de Control de Estado de Validación */
+        .scifi-input-field.input-validated-success {
+            border-color: var(--success-green) !important;
+            background: rgba(0, 255, 135, 0.02);
+            box-shadow: 0 0 10px rgba(0, 255, 135, 0.1);
+        }
+
+        .scifi-input-field.input-validated-error {
+            border-color: var(--alert-red) !important;
+            background: rgba(255, 51, 51, 0.02);
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.1);
+        }
+
+        .validation-hint {
+            font-size: 0.75rem; margin-top: 0.4rem; display: none;
+            animation: fadeInHint 0.2s ease forwards;
+        }
+        .validation-hint.active-error { color: var(--alert-red); display: block; }
+        .validation-hint.active-success { color: var(--success-green); display: block; }
+
+        @keyframes fadeInHint {
+            0% { opacity: 0; transform: translateY(-3px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pie de Página / Metadatos Técnicos Académicos */
+        .scifi-footer {
+            margin-top: 3rem; text-align: center; padding: 2rem 0;
+            color: var(--text-muted); font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Capas Estructurales del Espacio Profundo -->
+    <div class="galaxy-canvas"></div>
+    <div class="starfield-dense"></div>
+    <div class="starfield-intermittent"></div>
+
+    <div class="scifi-container">
+        
+        <!-- BARRA DE NAVEGACIÓN SUPERIOR CONTROLADA -->
+        <nav class="hologram-card scifi-nav">
+            <div class="nav-logo">
+                <!-- Icono de Seguridad Vectorial -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                CosmosGuard Core
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Terminal</a></li>
+                <li><a href="#">Registros</a></li>
+                <li><a href="#">Soporte</a></li>
+            </ul>
+        </nav>
+
+        <!-- SECCIÓN DE ENCABEZADO TÁCTICO (HERO) -->
+        <header class="hologram-card tactical-hero">
+            <h1>CosmosGuard: Defensa Planetaria</h1>
+            <p>Infraestructura Digital de Monitoreo Balístico y Alerta Temprana Global ante Amenazas de Objetos Cercanos a la Tierra (NEOs).</p>
+            <div class="corporate-badge">Soluciones Digitales y Analítica S.A.S.</div>
+        </header>
+
+        <!-- CUADRO DE MANDO DE MÉTRICAS OPERATIVAS (DASHBOARD) -->
+        <section class="metric-matrix">
+            
+            <div class="hologram-card metric-module">
+                <!-- Arte SVG Inline de Planeta Estilizado -->
+                <svg width="44" height="44" viewBox="0 0 44 44">
+                    <defs>
+                        <linearGradient id="planetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f2fe"/>
+                            <stop offset="100%" stop-color="#4facfe"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="22" cy="22" r="14" fill="url(#planetGrad)" />
+                    <ellipse cx="22" cy="22" rx="20" ry="4" fill="none" stroke="#fff" stroke-width="2" stroke-opacity="0.7" transform="rotate(-20 22 22)" />
+                </svg>
+                <div class="metric-details">
+                    <h3>Cuerpos bajo Escaneo</h3>
+                    <div class="metric-display" id="db-tracked">2,845</div>
+                </div>
+            </div>
+
+            <div class="hologram-card metric-module warning-state">
+                <!-- Arte SVG Inline de Asteroide Estilizado -->
+                <svg width="44" height="44" viewBox="0 0 44 44">
+                    <defs>
+                        <linearGradient id="astGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#94a3b8"/>
+                            <stop offset="100%" stop-color="#334155"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M22 6 L34 14 L38 28 L26 38 L10 32 L8 16 Z" fill="url(#astGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+                    <circle cx="16" cy="16" r="3" fill="#1e293b"/>
+                    <circle cx="26" cy="26" r="2" fill="#1e293b"/>
+                </svg>
+                <div class="metric-details">
+                    <h3>Impactos Confirmados</h3>
+                    <div class="metric-display" id="db-score">0</div>
+                </div>
+            </div>
+
+            <div class="hologram-card metric-module alert-state">
+                <!-- Arte SVG Inline de Cometa con Estela -->
+                <svg width="44" height="44" viewBox="0 0 44 44">
+                    <defs>
+                        <linearGradient id="cometGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fff"/>
+                            <stop offset="40%" stop-color="#ff8c00"/>
+                            <stop offset="100%" stop-color="transparent"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M40 4 L16 20 L24 28 Z" fill="url(#cometGrad)" />
+                    <circle cx="16" cy="28" r="6" fill="#ff3333" />
+                </svg>
+                <div class="metric-details">
+                    <h3>Estado de Red</h3>
+                    <div class="metric-display" id="db-status" style="color: var(--success-green); font-size: 1.5rem; margin-top: 0.5rem;">NOMINAL</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ESPACIO DE TRABAJO PRINCIPAL MULTIDIMENSIONAL -->
+        <div class="workspace-layout">
+            
+            <!-- CONTENEDOR: PANTALLA TÁCTICA DE RECONOCIMIENTO (JUEGO) -->
+            <section class="hologram-card radar-panel">
+                <div class="panel-header">
+                    <h2>Escudo de Contención Balística</h2>
+                    <button class="btn-cyber" id="radar-trigger-btn">Activar Barrido</button>
+                </div>
+
+                <div class="radar-viewport" id="radar-core-canvas">
+                    <div class="radar-gridlines"></div>
+                    <div class="radar-sweep-beam"></div>
+                    <div class="shield-perimeter" id="shield-indicator"></div>
+                    
+                    <!-- Retícula HUD fija de Centro de Comando -->
+                    <div class="hud-crosshair">
+                        <svg width="100%" height="100%" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="30" fill="none" stroke="var(--cyber-cyan)" stroke-width="1" stroke-dasharray="6 4" />
+                            <line x1="50" y1="10" x2="50" y2="90" stroke="var(--cyber-cyan)" stroke-width="0.5" />
+                            <line x1="10" y1="50" x2="90" y2="50" stroke="var(--cyber-cyan)" stroke-width="0.5" />
+                        </svg>
+                    </div>
+
+                    <!-- PANTALLA SOBREPUESTA: Gestión de Estados de Ejecución -->
+                    <div class="radar-overlay-screen" id="radar-overlay">
+                        <div class="status-terminal-text" id="overlay-title" style="color: var(--cyber-cyan);">Sistema en Espera</div>
+                        <p id="overlay-desc" style="font-size: 0.9rem; color: var(--text-muted);">Inicie el barrido electrónico de frecuencias para sincronizar los cañones de plasma superficiales.</p>
+                        <button class="btn-cyber" id="overlay-action-btn" style="margin-top: 0.5rem;">Cargar Enlace</button>
+                    </div>
+
+                    <!-- Telemetría Dinámica Integrada del HUD -->
+                    <div class="hud-telemetry-bar">
+                        <div>DEF: <span id="telemetry-shield" style="color:#fff; font-weight:bold;">100%</span></div>
+                        <div>VEL_PROG: <span id="telemetry-speed" style="color:#fff; font-weight:bold;">0.00 mach</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTENEDOR: MÓDULO DE TRANSMISIÓN DE REPORTES (FORMULARIO) -->
+            <section class="hologram-card control-panel-section">
+                <h2>Cripto-Reporte de Vectores</h2>
+                <form id="scifi-tactical-form" novalidate style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
+                    
+                    <div>
+                        <div class="scifi-form-group">
+                            <label for="input-operator">Clave de Credencial (Operador)</label>
+                            <input type="text" id="input-operator" class="scifi-input-field" placeholder="Formato requerido: OP-XXXX (Ej: OP-9842)">
+                            <div class="validation-hint" id="hint-operator"></div>
+                        </div>
+
+                        <div class="scifi-form-group">
+                            <label for="input-class">Focalización de Clasificación</label>
+                            <select id="input-class" class="scifi-input-field">
+                                <option value="">Seleccionar del Registro...</option>
+                                <option value="NEO-MET">Metálico de Alta Densidad (Clase M)</option>
+                                <option value="NEO-ICE">Núcleo Volátil de Hielo (Clase H)</option>
+                                <option value="NEO-CAR">Condrita Carbonácea Rara (Clase C)</option>
+                            </select>
+                            <div class="validation-hint" id="hint-class"></div>
+                        </div>
+
+                        <div class="scifi-form-group">
+                            <label for="input-coordinates">Matriz Angular (Azimut / Elevación)</label>
+                            <input type="text" id="input-coordinates" class="scifi-input-field" placeholder="Formato: Grados numéricos (Ej: 245.89 / -45.12)">
+                            <div class="validation-hint" id="hint-coordinates"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-cyber" style="width: 100%; padding: 0.9rem; background: linear-gradient(135deg, var(--cyber-blue), #0072ff); box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);">
+                        Transmitir a Red Central
+                    </button>
+
+                </form>
+            </section>
+
+        </div>
+
+        <!-- PIE DE PÁGINA INSTITUCIONAL -->
+        <footer class="scifi-footer">
+            &copy; 2026 Soluciones Digitales y Analítica S.A.S. Prototipo de Validación de Entornos UX desarrollado por Tyler Daniel Santos Martínez, estudiante del programa ADSO (Ficha 3458816) del centro de formación SENA Regional Tolima - Ibagué.
+        </footer>
+
+    </div>
+
+    <!-- ==========================================================================
+       ARQUITECTURA DE CAPAS 6: NÚCLEO LOGÍSTICO COMPORTAMENTAL (JAVASCRIPT)
+       ========================================================================== */ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* --- ASIGNACIÓN DE CONSTANTES Y SELECTORES DE INTERFAZ --- */
+            const btnTrigger = document.getElementById('radar-trigger-btn');
+            const btnOverlay = document.getElementById('overlay-action-btn');
+            const radarCanvas = document.getElementById('radar-core-canvas');
+            const radarOverlay = document.getElementById('radar-overlay');
+            const overlayTitle = document.getElementById('overlay-title');
+            const overlayDesc = document.getElementById('overlay-desc');
+            
+            const displayScore = document.getElementById('db-score');
+            const displayTracked = document.getElementById('db-tracked');
+            const displayStatus = document.getElementById('db-status');
+            const hudShield = document.getElementById('telemetry-shield');
+            const hudSpeed = document.getElementById('telemetry-speed');
+            const shieldBorder = document.getElementById('shield-indicator');
+
+            /* Estados Lógicos del Motor de Simulación */
+            let isEngineRunning = false;
+            let currentScore = 0;
+            let currentShield = 100;
+            let totalTrackedObjects = 2845;
+            let loopSpawnerId = null;
+            let initialVelocity = 4.2; // Tiempo base de recorrido del vector en segundos
+
+            /* Redirección de disparadores gemelos de arranque */
+            btnTrigger.addEventListener('click', toggleRadarEngine);
+            btnOverlay.addEventListener('click', toggleRadarEngine);
+
+            function toggleRadarEngine() {
+                if (isEngineRunning) {
+                    shutdownRadarEngine("Sistema en Espera", "Inicie el barrido electrónico de frecuencias para sincronizar los cañones de plasma superficiales.", "var(--cyber-cyan)", "Cargar Enlace");
+                } else {
+                    bootRadarEngine();
+                }
+            }
+
+            /* Inicializador del Ciclo Crítico de Juego */
+            function bootRadarEngine() {
+                isEngineRunning = true;
+                currentScore = 0;
+                currentShield = 100;
+                initialVelocity = 4.2;
+                
+                displayScore.textContent = currentScore;
+                hudShield.textContent = "100%";
+                hudSpeed.textContent = "1.00 mach";
+                displayStatus.textContent = "TACTICAL";
+                displayStatus.style.color = "var(--warning-orange)";
+                shieldBorder.style.backgroundColor = "var(--cyber-cyan)";
+                shieldBorder.style.boxShadow = "0 0 12px var(--cyber-cyan)";
+
+                radarOverlay.classList.add('hidden');
+                btnTrigger.textContent = "Desconectar";
+                btnTrigger.style.background = "linear-gradient(135deg, var(--alert-red), #b31010)";
+                btnTrigger.style.boxShadow = "0 4px 15px rgba(255, 51, 51, 0.3)";
+
+                // Motor de Despliegue de Vectores (Generación adaptativa de meteoros)
+                loopSpawnerId = setInterval(injectTargetObject, 1100);
+            }
+
+            /* Detenedor Estructural del Ciclo */
+            function shutdownRadarEngine(title, description, titleColor, buttonText) {
+                isEngineRunning = false;
+                clearInterval(loopSpawnerId);
+                
+                // Remoción masiva de entidades residuales del DOM para evitar sobrecarga de render
+                document.querySelectorAll('.asteroid-threat').forEach(node => node.remove());
+
+                overlayTitle.textContent = title;
+                overlayTitle.style.color = titleColor;
+                overlayDesc.textContent = description;
+                btnOverlay.textContent = buttonText;
+                
+                radarOverlay.classList.remove('hidden');
+                btnTrigger.textContent = "Activar Barrido";
+                btnTrigger.style.background = "linear-gradient(135deg, var(--warning-orange), #e06c00)";
+                btnTrigger.style.boxShadow = "0 4px 15px rgba(255, 140, 0, 0.3)";
+            }
+
+            /* Inyector Dinámico de Componentes de Amenaza (Vectores Enemigos) */
+            function injectTargetObject() {
+                if (!isEngineRunning) return;
+
+                const targetNode = document.createElement('div');
+                targetNode.classList.add('asteroid-threat');
+
+                // Inyección estructural del gráfico vectorial SVG puro directamente en la memoria del nodo
+                targetNode.innerHTML = `
+                    <svg width="100%" height="100%" viewBox="0 0 44 44">
+                        <path d="M22 4 L36 10 L40 26 L28 38 L12 36 L4 20 Z" fill="rgba(148, 163, 184, 0.85)" stroke="#fff" stroke-width="1"/>
+                        <circle cx="16" cy="18" r="2.5" fill="#1e293b"/>
+                        <circle cx="28" cy="24" r="3.5" fill="#1e293b"/>
+                        <path d="M8 28 Q 14 32 18 26" fill="none" stroke="#475569" stroke-width="1.5" />
+                    </svg>
+                `;
+
+                // Posicionamiento horizontal aleatorio controlado dentro de márgenes de seguridad del Radar
+                const safeBoundaryWidth = radarCanvas.clientWidth - 50;
+                const calculatedLeft = Math.floor(Math.random() * safeBoundaryWidth);
+                targetNode.style.left = `${calculatedLeft}px`;
+
+                // Aumento de Dificultad Dinámica Progresiva (Cálculo de Aceleración de Gravedad Física Simulada)
+                const currentDescentDuration = Math.max(1.1, initialVelocity - (currentScore * 0.12));
+                targetNode.style.animationDuration = `${currentDescentDuration}s`;
+
+                // Telemetría en tiempo de ejecución expuesta en el HUD
+                const dynamicMachSpeed = (4.2 / currentDescentDuration).toFixed(2);
+                hudSpeed.textContent = `${dynamicMachSpeed} mach`;
+
+                totalTrackedObjects++;
+                displayTracked.textContent = totalTrackedObjects.toLocaleString();
+
+                /* MANIPULADOR DE ACCIONAMIENTO TÁCTICO: Evento de Intercepción Láser */
+                targetNode.addEventListener('mousedown', (e) => {
+                    if (!isEngineRunning) return;
+
+                    triggerPlasmaBurstEffect(e.clientX, e.clientY);
+                    targetNode.remove();
+
+                    currentScore++;
+                    displayScore.textContent = currentScore;
+                });
+
+                /* MANIPULADOR DE FIN DE CICLO DE ANIMACIÓN: Traspaso del Perímetro de Protección */
+                targetNode.addEventListener('animationend', () => {
+                    targetNode.remove();
+                    
+                    if (!isEngineRunning) return;
+
+                    // Reducción escalonada del estado del escudo energético terrestre
+                    currentShield -= 20;
+                    hudShield.textContent = `${currentShield}%`;
+
+                    // Modificación reactiva del color perimetral en función del daño
+                    if (currentShield <= 40) {
+                        shieldBorder.style.backgroundColor = "var(--alert-red)";
+                        shieldBorder.style.boxShadow = "0 0 15px var(--alert-red)";
+                    } else if (currentShield <= 60) {
+                        shieldBorder.style.backgroundColor = "var(--warning-orange)";
+                        shieldBorder.style.boxShadow = "0 0 12px var(--warning-orange)";
+                    }
+
+                    // Evaluación de la compuerta de quiebre (Game Over)
+                    if (currentShield <= 0) {
+                        displayStatus.textContent = "FAILURE";
+                        displayStatus.style.color = "var(--alert-red)";
+                        shutdownRadarEngine("Escudo Colapsado", `La infraestructura de defensa ha cedido tras múltiples impactos directos. Registro táctico finalizado con ${currentScore} intercepciones exitosas.`, "var(--alert-red)", "Reiniciar Enlace");
+                    }
+                });
+
+                radarCanvas.appendChild(targetNode);
+            }
+
+            /* Generador de Explosión Lumínica por Intercepción */
+            function triggerPlasmaBurstEffect(globalX, globalY) {
+                const arenaBounds = radarCanvas.getBoundingClientRect();
+                const relativeX = globalX - arenaBounds.left;
+                const relativeY = globalY - arenaBounds.top;
+
+                const burstNode = document.createElement('div');
+                burstNode.classList.add('plasma-burst');
+                burstNode.style.left = `${relativeX}px`;
+                burstNode.style.top = `${relativeY}px`;
+
+                radarCanvas.appendChild(burstNode);
+                
+                // Recolector de basura nativo del navegador al extinguirse el efecto visual
+                burstNode.addEventListener('animationend', () => burstNode.remove());
+            }
+
+            /* ==========================================
+               SISTEMA DE ASISTENCIA Y CRIPTO-VALIDACIÓN
+               ========================================== */
+            const tacticalForm = document.getElementById('scifi-tactical-form');
+            
+            tacticalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const operatorField = document.getElementById('input-operator');
+                const classField = document.getElementById('input-class');
+                const coordsField = document.getElementById('input-coordinates');
+
+                let operationalValidationStatus = true;
+
+                // 1. Regla del Operador: Patrón estricto "OP-" seguido de exactamente 4 caracteres numéricos
+                const operatorRegex = /^OP-[0-9]{4}$/i;
+                if (!operatorRegex.test(operatorField.value.trim())) {
+                    injectFieldError(operatorField, 'hint-operator', 'Estructura de autenticación rota. Debe ser OP-XXXX (Ej: OP-4512).');
+                    operationalValidationStatus = false;
+                } else {
+                    injectFieldSuccess(operatorField, 'hint-operator', 'Credencial validada bajo protocolo militar.');
+                }
+
+                // 2. Regla de Selección Obligatoria de Categoría
+                if (classField.value === "") {
+                    injectFieldError(classField, 'hint-class', 'Selección crítica ausente. Especifique la naturaleza del cuerpo.');
+                    operationalValidationStatus = false;
+                } else {
+                    injectFieldSuccess(classField, 'hint-class', 'Categoría de amenaza clasificada.');
+                }
+
+                // 3. Regla Geométrica de Coordenadas Vectoriales: Patrón Decimal / Decimal (con signos opcionales)
+                const coordinateRegex = /^[-+]?[0-9]*\.?[0-9]+\s*[\/]\s*[-+]?[0-9]*\.?[0-9]+$/;
+                if (!coordinateRegex.test(coordsField.value.trim())) {
+                    injectFieldError(coordsField, 'hint-coordinates', 'Formato de vector corrupto. Use la estructura: [Grados] / [Grados].');
+                    operationalValidationStatus = false;
+                } else {
+                    injectFieldSuccess(coordsField, 'hint-coordinates', 'Matriz angular sincronizada con el satélite.');
+                }
+
+                // Despliegue Exitoso Integral
+                if (operationalValidationStatus) {
+                    alert('🚨 [TRANSMISIÓN EXITOSA] Los datos del vector espacial han sido encriptados y enviados a la central de Soluciones Digitales y Analítica S.A.S.');
+                    tacticalForm.reset();
+                    
+                    // Limpieza reactiva de estados visuales tras reinicio de variables
+                    [operatorField, classField, coordsField].forEach(input => {
+                        input.classList.remove('input-validated-success');
+                    });
+                    document.querySelectorAll('.validation-hint').forEach(hint => {
+                        hint.className = 'validation-hint';
+                        hint.textContent = '';
+                    });
+                }
+            });
+
+            /* Auxiliares Estéticos para Inyección del Árbol DOM de Errores */
+            function injectFieldError(domInput, hintId, message) {
+                domInput.classList.remove('input-validated-success');
+                domInput.classList.add('input-validated-error');
+                const hintNode = document.getElementById(hintId);
+                hintNode.textContent = message;
+                hintNode.className = "validation-hint active-error";
+            }
+
+            function injectFieldSuccess(domInput, hintId, message) {
+                domInput.classList.remove('input-validated-error');
+                domInput.classList.add('input-validated-success');
+                const hintNode = document.getElementById(hintId);
+                hintNode.textContent = message;
+                hintNode.className = "validation-hint active-success";
+            }
+        });
+    </script>
+</body>
+</html>
